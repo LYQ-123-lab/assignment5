@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN" class="subpage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="刘源泉的相册">
+  <meta name="theme-color" content="#FAFAFA">
+  <title>相册 · 刘源泉</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%23FAFAFA'/><text x='32' y='42' text-anchor='middle' font-size='28'>📸</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="album.css">
+  <link rel="stylesheet" href="texture.css">
+</head>
+<body class="album-page">
+
+  <!-- 顶部导航 -->
+  <nav class="subpage-nav album-nav">
+    <a href="index.html?beach=1" class="nav-back">
+      <span class="nav-back-arrow">←</span>
+      <span class="nav-back-text">回到沙滩</span>
+    </a>
+    <div class="nav-title">📸 相册</div>
+    <div class="nav-spacer"></div>
+  </nav>
+
+  <!-- 头部区域（ins风格个人栏） -->
+  <header class="album-header">
+    <div class="album-profile">
+      <div class="profile-avatar">
+        <div class="avatar-ring">
+          <div class="avatar-inner">🌸</div>
+        </div>
+      </div>
+      <div class="profile-info">
+        <h1 class="profile-name">liuyuanquan_</h1>
+        <p class="profile-bio">记录生活里的小美好 ✨<br>海岛 · 日落 · 猫咪 · 咖啡</p>
+        <div class="profile-stats">
+          <span><strong>12</strong> 张照片</span>
+          <span><strong>∞</strong> 份快乐</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 筛选标签 -->
+  <div class="album-filters" id="albumFilters">
+    <button class="filter-btn active" data-filter="all">全部</button>
+    <button class="filter-btn" data-filter="seaside">🌊 海边</button>
+    <button class="filter-btn" data-filter="daily">☕ 日常</button>
+    <button class="filter-btn" data-filter="food">🍜 美食</button>
+    <button class="filter-btn" data-filter="sky">🌅 天空</button>
+    <button class="filter-btn" data-filter="flower">🌸 花花</button>
+  </div>
+
+  <!-- 瀑布流相册 -->
+  <main class="album-grid" id="albumGrid">
+    <!-- JS 生成 -->
+  </main>
+
+  <!-- 照片查看器 -->
+  <div class="photo-viewer" id="photoViewer">
+    <button class="viewer-close" aria-label="关闭">✕</button>
+    <div class="viewer-inner">
+      <div class="viewer-photo">
+        <div class="viewer-photo-inner" id="viewerPhotoInner"></div>
+      </div>
+      <div class="viewer-side">
+        <div class="viewer-header">
+          <div class="viewer-user">
+            <span class="viewer-avatar">🌸</span>
+            <span class="viewer-username">liuyuanquan_</span>
+          </div>
+        </div>
+        <div class="viewer-caption" id="viewerCaption"></div>
+        <div class="viewer-date" id="viewerDate"></div>
+        <div class="viewer-tags" id="viewerTags"></div>
+        <div class="viewer-actions">
+          <button class="action-btn">
+            <span class="action-icon">♡</span>
+            <span class="action-count" id="viewerLikes">128</span>
+          </button>
+          <button class="action-btn">
+            <span class="action-icon">💬</span>
+            <span class="action-count">24</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <button class="viewer-nav viewer-prev" aria-label="上一张">‹</button>
+    <button class="viewer-nav viewer-next" aria-label="下一张">›</button>
+  </div>
+
+  <!-- 返回顶部 -->
+  <button class="back-to-top" id="backToTop" aria-label="返回顶部">↑</button>
+
+  <script src="album.js"></script>
+</body>
+</html>
