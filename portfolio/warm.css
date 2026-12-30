@@ -1,0 +1,90 @@
+/* =========================================================
+   作品集 · 海岛暖色主题（保留滚动穿行与卡片设计，仅换配色）
+   ========================================================= */
+:root {
+  --wine: #d9815e;
+  --wine-deep: #f2d9a8;
+  --gold: #c8893b;
+  --gold-light: #9c5a2e;
+  --green: #3b7f95;
+  --cream: #3a342c;
+  --cream-dim: #6d6052;
+}
+
+html, body {
+  background: #f2d9a8;
+  color: var(--cream);
+}
+
+/* 走廊：暖沙金 → 海蓝的柔和渐变，随作品切换 */
+.tunnel {
+  background: radial-gradient(ellipse at 50% 50%, #fff7e6 0%, #f7e3c4 38%, #ecd0a4 78%, #e0bd8a 100%);
+}
+.tunnel.scene-pride   { background: radial-gradient(ellipse at 50% 50%, #fff4e6 0%, #f6d9c2 40%, #e8bfa4 78%, #dca98c 100%); }
+.tunnel.scene-spiral  { background: radial-gradient(ellipse at 50% 50%, #eef8fa 0%, #cdeaf0 40%, #a6d6e2 78%, #82c2d2 100%); }
+.tunnel.scene-blog    { background: radial-gradient(ellipse at 50% 50%, #fff8ea 0%, #f4e6c8 40%, #e6d1a2 78%, #d8bd88 100%); }
+.tunnel.scene-magpie  { background: radial-gradient(ellipse at 50% 50%, #f5eef8 0%, #e6d8ee 40%, #d3bfe0 78%, #bda6cf 100%); }
+
+.tunnel-ring {
+  border-color: rgba(184, 129, 62, 0.16);
+  box-shadow: inset 0 0 120px rgba(184, 129, 62, 0.05);
+}
+
+/* 标题与正文：暖色深字 */
+.layer-kicker, .ending-kicker, .work-category, .layer-year, .scroll-text,
+.layer-title, .work-title, .ending-title, .layer-script, .work-script, .ending-script {
+  color: #3a342c !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.45) !important;
+}
+.layer-title, .work-title, .ending-title { color: #9c5a2e !important; }
+.work-desc, .enter-sub, .layer-desc { color: #5c5145 !important; }
+.layer-divider span, .ending-divider span { background: rgba(156, 90, 46, 0.45); }
+.divider-star, .layer-divider em, .ending-divider em { color: #c8893b; }
+
+/* 作品卡片：奶油纸质感 */
+.work-card {
+  background: rgba(255, 253, 248, 0.86) !important;
+  border: 1px solid rgba(201, 137, 59, 0.35) !important;
+  box-shadow: 0 20px 50px rgba(150, 110, 70, 0.2) !important;
+  color: var(--cream) !important;
+}
+.work-tags span {
+  background: rgba(217, 129, 94, 0.12);
+  border-color: rgba(201, 137, 59, 0.4);
+  color: #9c5a2e;
+}
+.work-cta { color: #9c5a2e !important; }
+.work-cta .cta-line { background: rgba(156, 90, 46, 0.5) !important; }
+.work-no-tag { background: #d9815e; color: #fffdf8; }
+
+/* 滚动提示 / 进度 / 侧导航 */
+.scroll-indicator .mouse-icon { border-color: #9c5a2e; }
+.scroll-indicator .mouse-icon span { background: #c8893b; }
+.side-nav .nav-dot { border-color: rgba(156, 90, 46, 0.45); }
+.side-nav .nav-item.active .nav-dot { background: #d9815e; }
+.side-nav .nav-label, .progress-indicator { color: #7a6652; }
+
+/* 结尾按钮 */
+.ending-btn.primary { background: #d9815e; border-color: #d9815e; color: #fffdf8; }
+.ending-btn.ghost { border-color: #c8893b; color: #9c5a2e; }
+
+/* 详情弹窗 */
+.work-modal { background: rgba(58, 52, 44, 0.6); }
+.work-modal-card, .guestbook-modal .gb-box {
+  background: var(--cream) !important;
+  color: var(--cream) !important;
+  border: 1px solid rgba(201, 137, 59, 0.35) !important;
+}
+.work-modal-card h3, .work-modal-card p, .work-modal-card h2 { color: #3a342c; }
+.work-modal-close, .modal-close { color: #9c5a2e; }
+
+/* 星空背景粒子改为暖金 */
+.star { color: rgba(201, 137, 59, 0.65); }
+
+/* 回到沙滩按钮：暖色适配 */
+.back-to-beach {
+  background: rgba(255, 253, 248, 0.82);
+  border-color: rgba(201, 137, 59, 0.5);
+  color: #9c5a2e;
+}
+.back-to-beach:hover { background: rgba(217, 129, 94, 0.16); }
