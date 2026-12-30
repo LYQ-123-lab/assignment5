@@ -1,0 +1,40 @@
+/* 首页 styles.css 的 overflow:hidden 会让子页面滚不动，这里恢复 */
+html.subpage, body.journey-page, body.album-page {
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+/* 全站统一的胶片颗粒与低饱和质感补丁 */
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: .1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+}
+
+/* 经历页：收敛大 emoji、杂志化抬头 */
+.journey-page .hero-emoji { font-size: 34px; opacity: .7; }
+.journey-page .journey-title { font-weight: 400; letter-spacing: .1em; }
+.journey-page .bg-float { opacity: .5; }
+
+/* 相册页顶部导航（原共用 styles.css 提供，现补回） */
+.album-page .subpage-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 28px; background: rgba(255,255,255,.9);
+  border-bottom: 1px solid var(--border); backdrop-filter: blur(8px);
+}
+.album-page .subpage-nav .nav-back {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text); font-size: 13px; text-decoration: none;
+}
+.album-page .subpage-nav .nav-title {
+  font-family: "Songti SC", serif; font-size: 16px; letter-spacing: .08em;
+  color: var(--text);
+}
+.album-page .subpage-nav .nav-spacer { width: 90px; }
+
+/* 相册页：保留鲜亮 ins 质感 */
+.album-page .photo-visual img { filter: saturate(1.05) contrast(1.02); }
+.album-page .viewer-photo-inner img { filter: saturate(1.05); }
