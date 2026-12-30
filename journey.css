@@ -1,0 +1,577 @@
+/* ========== 个人经历页面 · 书本文艺风 ========== */
+
+:root {
+  --paper: #FAF3E7;
+  --paper-dark: #F0E6D3;
+  --paper-edge: #E8DCC4;
+  --ink: #4A3728;
+  --ink-light: #7A6552;
+  --ink-faint: #B0A090;
+  --accent: #C47F5A;
+  --accent-light: #E0A87F;
+  --accent-soft: #F5DFC8;
+  --rose: #D48B8B;
+  --rose-light: #F0C4C4;
+  --moss: #8BA888;
+  --moss-light: #C5D8C2;
+}
+
+.journey-page {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 背景装饰 */
+.journey-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-paper-texture {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(196, 127, 90, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgba(196, 127, 90, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, rgba(196, 127, 90, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px, 55px 55px, 35px 35px;
+}
+
+.bg-float {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.15;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+.float-1 { top: 15%; left: 8%; animation-delay: 0s; font-size: 40px; }
+.float-2 { top: 30%; right: 10%; animation-delay: 1s; font-size: 32px; }
+.float-3 { bottom: 25%; left: 12%; animation-delay: 2s; font-size: 36px; }
+.float-4 { bottom: 15%; right: 8%; animation-delay: 3s; font-size: 30px; }
+.float-5 { top: 60%; left: 5%; animation-delay: 4s; font-size: 26px; }
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* 子页面通用导航 */
+.subpage-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(250, 243, 231, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--paper-edge);
+  z-index: 100;
+}
+
+.nav-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+.nav-back:hover {
+  background: var(--accent-soft);
+  transform: translateX(-2px);
+}
+.nav-back-arrow { font-size: 16px; }
+.nav-title {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.nav-spacer { width: 100px; }
+
+/* 主内容 */
+.journey-main {
+  position: relative;
+  z-index: 1;
+  padding: 80px 20px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* 头部 */
+.journey-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.journey-hero {
+  display: inline-block;
+}
+
+.hero-emoji {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 12px;
+  animation: heroFloat 4s ease-in-out infinite;
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.journey-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+.journey-subtitle {
+  font-size: 14px;
+  color: var(--ink-light);
+  margin: 0 0 20px;
+  letter-spacing: 0.05em;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--accent);
+}
+.hero-divider span {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--accent-light);
+}
+.hero-divider em {
+  font-style: normal;
+  font-size: 12px;
+}
+
+/* 书本容器 */
+.book-container {
+  perspective: 1500px;
+  margin-bottom: 40px;
+}
+
+.open-book-large {
+  position: relative;
+  display: flex;
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow:
+    0 30px 60px rgba(74, 55, 40, 0.25),
+    0 10px 20px rgba(74, 55, 40, 0.15);
+  min-height: 560px;
+  transform: rotateX(1deg);
+  transform-style: preserve-3d;
+}
+
+.book-page-large {
+  flex: 1;
+  position: relative;
+  background: var(--paper);
+  padding: 40px 36px;
+  overflow: hidden;
+}
+
+.page-left {
+  border-right: 1px solid var(--paper-edge);
+  background: linear-gradient(90deg,
+    rgba(74, 55, 40, 0.04) 0%,
+    transparent 8%,
+    var(--paper) 20%);
+  border-radius: 4px 0 0 4px;
+}
+
+.page-right {
+  background: linear-gradient(-90deg,
+    rgba(74, 55, 40, 0.04) 0%,
+    transparent 8%,
+    var(--paper) 20%);
+  border-radius: 0 4px 4px 0;
+}
+
+.book-spine-large {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 5px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg,
+    rgba(74, 55, 40, 0.1) 0%,
+    rgba(74, 55, 40, 0.2) 50%,
+    rgba(74, 55, 40, 0.1) 100%);
+  z-index: 2;
+  box-shadow:
+    inset 0 0 4px rgba(74, 55, 40, 0.15),
+    2px 0 4px rgba(74, 55, 40, 0.05);
+}
+
+/* 左页内容 */
+.page-left-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.book-spine-decoration {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.spine-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.chapter-list { flex: 1; }
+.chapter-title {
+  font-family: "Songti SC", serif;
+  font-size: 14px;
+  color: var(--ink-light);
+  letter-spacing: 0.2em;
+  text-align: center;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--paper-edge);
+}
+
+.chapter-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 4px;
+  border-left: 3px solid transparent;
+}
+.chapter-item:hover {
+  background: var(--accent-soft);
+  transform: translateX(4px);
+}
+.chapter-item.active {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+}
+
+.chapter-num {
+  font-family: "Georgia", serif;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.chapter-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.chapter-page {
+  font-size: 10px;
+  color: var(--ink-faint);
+  font-family: "Georgia", serif;
+}
+
+.page-decoration {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px dashed var(--paper-edge);
+}
+.deco-flower, .deco-leaf {
+  font-size: 20px;
+  margin: 0 4px;
+  opacity: 0.6;
+}
+
+.page-number-left, .page-number-right {
+  position: absolute;
+  bottom: 20px;
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-family: "Georgia", serif;
+  letter-spacing: 0.1em;
+}
+.page-number-left { left: 36px; }
+.page-number-right { right: 36px; }
+
+/* 右页内容 */
+.page-right-content {
+  position: relative;
+  min-height: 460px;
+}
+
+.journey-chapter {
+  display: none;
+  animation: pageFlipIn 0.6s ease;
+}
+.journey-chapter.active {
+  display: block;
+}
+
+@keyframes pageFlipIn {
+  0% { opacity: 0; transform: translateX(20px) rotateY(-10deg); }
+  100% { opacity: 1; transform: translateX(0) rotateY(0); }
+}
+
+.chapter-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--paper-edge);
+}
+
+.chapter-date {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  background: var(--accent-soft);
+  border-radius: 2px;
+}
+
+.chapter-heading {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.chapter-tag-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chapter-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  background: var(--moss-light);
+  color: #5A7558;
+  border-radius: 12px;
+}
+
+.chapter-body {
+  line-height: 2;
+}
+
+.chapter-para {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--ink);
+  text-indent: 2em;
+}
+
+.chapter-illustration {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 30px 0 10px;
+}
+.illust-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 20px;
+  background: var(--paper-dark);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+.illust-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(74, 55, 40, 0.12);
+}
+.illust-emoji { font-size: 32px; }
+.illust-label {
+  font-size: 11px;
+  color: var(--ink-light);
+}
+
+.chapter-skills {
+  margin: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.skill-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.skill-name {
+  font-size: 12px;
+  color: var(--ink-light);
+  font-weight: 500;
+}
+.skill-bar {
+  height: 6px;
+  background: var(--paper-dark);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-light), var(--accent));
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+.chapter-quote {
+  margin: 30px auto;
+  padding: 24px;
+  background: var(--paper-dark);
+  border-radius: 8px;
+  text-align: center;
+  position: relative;
+  max-width: 360px;
+}
+.quote-mark {
+  font-family: "Georgia", serif;
+  font-size: 48px;
+  color: var(--accent);
+  opacity: 0.4;
+  line-height: 1;
+  position: absolute;
+}
+.quote-mark:not(.right) { top: 5px; left: 12px; }
+.quote-mark.right { bottom: 5px; right: 12px; transform: rotate(180deg); }
+.quote-text {
+  margin: 0;
+  font-family: "Songti SC", serif;
+  font-size: 15px;
+  color: var(--ink);
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* 翻页控制 */
+.book-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.page-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: var(--paper-dark);
+  color: var(--ink);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 1px solid var(--paper-edge);
+}
+.page-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: #FFF;
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-dots {
+  display: flex;
+  gap: 8px;
+}
+.page-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--paper-edge);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.page-dot.active {
+  background: var(--accent);
+  transform: scale(1.3);
+}
+.page-dot:hover {
+  background: var(--accent-light);
+}
+
+/* 页脚 */
+.journey-footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-family: "Songti SC", serif;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .open-book-large {
+    flex-direction: column;
+    transform: none;
+  }
+  .book-page-large {
+    padding: 28px 20px;
+    min-height: auto;
+  }
+  .page-left {
+    border-right: none;
+    border-bottom: 1px solid var(--paper-edge);
+    background: linear-gradient(180deg,
+      rgba(74, 55, 40, 0.04) 0%,
+      transparent 8%,
+      var(--paper) 20%);
+  }
+  .page-right {
+    background: linear-gradient(0deg,
+      rgba(74, 55, 40, 0.04) 0%,
+      transparent 8%,
+      var(--paper) 20%);
+  }
+  .book-spine-large { display: none; }
+
+  .chapter-illustration {
+    flex-wrap: wrap;
+  }
+  .page-number-left, .page-number-right { display: none; }
+
+  .subpage-nav {
+    padding: 0 12px;
+    height: 48px;
+  }
+  .nav-spacer { width: 60px; }
+  .nav-title { font-size: 14px; }
+}
