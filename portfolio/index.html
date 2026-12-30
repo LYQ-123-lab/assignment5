@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="刘源泉的纵深穿行式个人网站：穿过星光，走进我的小宇宙。">
+  <meta name="theme-color" content="#1a0e14">
+  <title>刘源泉 · 穿过星光</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%231a0e14'/><text x='32' y='44' text-anchor='middle' font-size='34' fill='%23f4d9a0'>✦</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="warm.css">
+</head>
+<body>
+  <!-- 从沙滩到星空的柔和转场 -->
+  <div class="beach-transition" aria-hidden="true"></div>
+
+  <!-- 回到沙滩 -->
+  <a class="back-to-beach" href="../index.html?beach=1" aria-label="回到沙滩">← 回到沙滩</a>
+
+  <!-- 全局背景：星空走廊 -->
+  <div class="tunnel" id="tunnel" aria-hidden="true">
+    <div class="tunnel-ring r1"></div>
+    <div class="tunnel-ring r2"></div>
+    <div class="tunnel-ring r3"></div>
+    <div class="tunnel-ring r4"></div>
+    <div class="tunnel-ring r5"></div>
+  </div>
+
+  <!-- 飞行粒子流 -->
+  <div class="particle-stream" id="particleStream" aria-hidden="true"></div>
+
+  <div class="starfield" id="starfield" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- 滚轮/触摸提示 -->
+  <div class="scroll-cue" id="scrollCue">
+    <span class="cue-text">滚动 · 向内穿行</span>
+    <span class="cue-line"></span>
+  </div>
+
+  <!-- 进度指示 -->
+  <div class="progress" aria-hidden="true">
+    <span class="progress-label" id="progressLabel">00 / 04</span>
+    <span class="progress-track"><span class="progress-fill" id="progressFill"></span></span>
+  </div>
+
+  <!-- 章节导航 -->
+  <nav class="dots" id="dots" aria-label="章节导航"></nav>
+
+  <!-- 3D 世界 -->
+  <div class="viewport" id="viewport">
+    <div class="world" id="world">
+
+      <!-- 第 0 层：入口 -->
+      <section class="layer layer-enter active" data-layer="0">
+        <div class="layer-inner">
+          <div class="enter-figure">
+            <span class="figure-glow" aria-hidden="true"></span>
+            <img src="../other/wave-alpha.png" alt="刘源泉挥手打招呼" class="hero-avatar">
+          </div>
+          <div class="enter-copy">
+            <p class="overline">A JOURNEY THROUGH SPARKLES</p>
+            <h1><span class="line-1">嗨，我是 </span><span class="name-reveal">刘源泉 ✦</span></h1>
+            <p class="enter-sub">往下滚动，穿过星光，走进我的小宇宙</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 1 层：问候 + 自我介绍 -->
+      <section class="layer layer-hello" data-layer="1">
+        <div class="layer-inner">
+          <p class="chapter-mark">01 / HELLO</p>
+          <h2 class="hello-title">你好呀，<br>欢迎光临</h2>
+          <div class="hello-card">
+            <p>我是 <strong>2025 级</strong>西北大学新闻传播学院<br><strong>网络与新媒体专业</strong>的学生。</p>
+            <p>喜欢跳舞、打羽毛球、看剧，</p>
+            <p>也喜欢把脑袋里的想法，做成能点、能看、能逛的网页。</p>
+            <p class="sign">—— 所以，这里是我的小小展厅。</p>
+          </div>
+          <div class="hobbies"><span>跳舞 ✦</span><span>羽毛球 ✧</span><span>看剧 ✦</span><span>做网页 ✧</span></div>
+        </div>
+      </section>
+
+      <!-- 第 2 层：作品集 -->
+      <section class="layer layer-works" data-layer="2">
+        <div class="layer-inner works-inner">
+          <p class="chapter-mark">02 / WORKS</p>
+          <h2 class="works-title">四次作业，<span>四种表达</span></h2>
+          <div class="work-list" id="workList"></div>
+        </div>
+      </section>
+
+      <!-- 第 3 层：未完待续 -->
+      <section class="layer layer-more" data-layer="3">
+        <div class="layer-inner">
+          <p class="chapter-mark">03 / TO BE CONTINUED</p>
+          <h2 class="more-title">我还会<br><span>有新的作品</span></h2>
+          <p class="more-text">故事没写完，展签还没贴完。<br>再往里走，推开那扇门，留句话给我吧。</p>
+        </div>
+      </section>
+
+      <!-- 第 4 层：留言入口门 -->
+      <section class="layer layer-guestbook" data-layer="4">
+        <div class="layer-inner">
+          <p class="chapter-mark">04 / GUESTBOOK</p>
+          <h2 class="guestbook-title">有什么想对我说的吗？</h2>
+          <div class="guestbook-door-wrap">
+            <div class="guestbook-door" id="guestbookDoor" role="button" tabindex="0" aria-label="点击进入留言墙">
+              <div class="door-frame">
+                <div class="door-glow"></div>
+                <div class="door-stars" id="doorStars"></div>
+              </div>
+              <span class="door-label">快来留言吧 ✦</span>
+            </div>
+            <p class="door-hint">推开门，写下你想说的话</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 留言墙模态框 -->
+  <div class="guestbook-modal" id="guestbookModal" role="dialog" aria-modal="true" aria-label="留言墙">
+    <div class="guestbook-modal-inner">
+      <h3 class="modal-title">留言墙 · Guestbook</h3>
+      <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+      <div class="guestbook-grid">
+        <form class="note-form" id="noteForm">
+          <div class="tape" aria-hidden="true"></div>
+          <label for="visitorName">你的名字</label>
+          <input id="visitorName" name="name" type="text" maxlength="20" placeholder="怎么称呼你" autocomplete="off">
+          <label for="visitorMessage">想说的话</label>
+          <textarea id="visitorMessage" name="message" maxlength="200" rows="4" placeholder="写点什么吧……"></textarea>
+          <div class="form-foot">
+            <span class="counter" id="counter">0 / 200</span>
+            <button type="submit" class="submit-btn">贴上留言 ✦</button>
+          </div>
+          <p class="form-tip">留言保存在你自己的浏览器里。</p>
+        </form>
+        <div class="note-board">
+          <div class="board-head"><span>留言墙</span><span id="noteCount">0 张便签</span></div>
+          <div class="notes" id="notes"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 作品详情模态框 -->
+  <div class="work-modal" id="workModal" role="dialog" aria-modal="true" aria-label="作品详情">
+    <div class="work-modal-inner">
+      <button class="work-modal-close" id="workModalClose" aria-label="返回作品展示">✕</button>
+      <div class="work-modal-grid">
+        <div class="work-modal-cover" id="wmCover"></div>
+        <div class="work-modal-body">
+          <span class="work-modal-cat" id="wmCat"></span>
+          <h3 id="wmTitle"></h3>
+          <p class="work-modal-sub" id="wmSub"></p>
+          <p class="work-modal-desc" id="wmDesc"></p>
+          <div class="work-modal-tags" id="wmTags"></div>
+          <a class="work-modal-open" id="wmOpen" href="#" target="_blank" rel="noopener noreferrer">打开作品原页 ↗</a>
+          <button class="work-modal-back" id="wmBack">← 返回作品展示</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>✦ 谢谢你走到这里</span>
+    <span>刘源泉 · 2026</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
